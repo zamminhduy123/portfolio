@@ -39,6 +39,30 @@ export const LANDING_PAGE_SERVICES: LandingPageService[] = [
     link: "https://phaya-bliss-flow.vercel.app/",
   },
   {
+    id: "dich-pdf",
+    title: "DichPDF",
+    category: "Document processing",
+    summary:
+      "Vietnamese web tool for translating PDF documents into Vietnamese with AI while preserving the original layout",
+    details:
+      "Built with TanStack Start, React, Tailwind, and react-pdf. Features a cream/navy playful design with pill CTAs leading straight into an upload tool: users drag & drop a PDF, pick a target language, and get an AI translation rendered side-by-side (original vs translated) in an in-browser PDF viewer, including OCR-friendly handling of scans and password-protected file errors. Marketing sections include a hero with illustrated icon tiles, 'Vì sao chọn DichPDF' feature block (accuracy, layout preservation, security), dark before/after showcase band, how-it-works steps, credit-based pricing tiers (free trial / personal / enterprise), social proof, blog teaser, newsletter, and footer — all copy fully in Vietnamese.",
+    outcomes: [
+      "Lets Vietnamese readers upload any-language PDFs and read them translated in seconds without losing formatting",
+      "Converts visitors into users via a free-trial CTA that opens the drag-and-drop translator directly",
+      "Builds trust with before/after previews, layout-preservation claims, and transparent credit-based pricing",
+    ],
+    features: [
+      "Drag-and-drop PDF upload & translate flow",
+      "Side-by-side before/after PDF viewer (react-pdf)",
+      "Credit-based pricing tiers with featured plan",
+      "Before/after showcase, FAQ, and newsletter sections",
+    ],
+    image: "./services/dichpdf.webp",
+    fullImage: "./services/full-dichpdf.webp",
+    alt: "DichPDF landing page with PDF translation tool",
+    link: "https://dichpdf-vietnamese-magic.vercel.app/",
+  },
+  {
     id: "sho-cinema",
     title: "SHO Cinema LoveTech",
     category: "Entertainment venue",
