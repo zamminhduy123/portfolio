@@ -62,6 +62,31 @@ export const LANDING_PAGE_SERVICES: LandingPageService[] = [
     alt: "DichPDF landing page with PDF translation tool",
     link: "https://dichpdf-vietnamese-magic.vercel.app/",
   },
+{
+  id: "gymhop",
+  title: "GymHop",
+  category: "Fitness app",
+  summary:
+    "A pay-per-session gym discovery and check-in app — find gyms nearby, buy credit bundles, and scan QR at the desk with no memberships, plus owner tools for validation and payouts.",
+  details:
+    "Designed as a complete two-sided flow in Figma: onboarding, map discovery with ratings and distances, gym detail with equipment tags and reviews, credit bundles with MoMo/card checkout, QR check-in with stepper and fallback codes, success and referral states, and an owner loop covering QR validation, daily earnings with payout requests, and gym profile management. Built on a lime-and-ink design system with Inter type, tinted cards, and auto-layout throughout.",
+  outcomes: [
+    "Turns a gray wireframe flow into 13 visual screens users can actually picture",
+    "Makes credits feel tangible with bundles, balances, and receipts",
+    "Gives owners equal weight with validation, payout, and profile screens",
+  ],
+  features: [
+    "Gym discovery map",
+    "QR check-in flow",
+    "Credit bundles",
+    "Owner payout dashboard",
+  ],
+  image:
+    "./services/gymhop.webp",
+  fullImage: "/services/gymhop-full.webp",
+  alt: "GymHop app design",
+  link: "https://gymhop-landing.vercel.app/",
+},
   {
     id: "sho-cinema",
     title: "SHO Cinema LoveTech",
@@ -108,7 +133,7 @@ export const LANDING_PAGE_SERVICES: LandingPageService[] = [
     ],
     image:
       "./services/kni.webp",
-    fullImage: "/services/full-kni.webp",
+    fullImage: "/services/kni-full.webp",
     alt: "KNI Education landing page",
     link: "https://kni.vn/vn/",
   },
