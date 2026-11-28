@@ -14,6 +14,7 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
   const navLinks = [
     { label: "About me", to: "/" },
     { label: "Services", to: "/services" },
+    { label: "AI Repository", to: "/ai" },
     { label: "Publications", to: "/publications" },
     // { label: "Learnings", to: "/learnings" },
   ];

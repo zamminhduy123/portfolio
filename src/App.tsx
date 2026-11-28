@@ -9,6 +9,7 @@ import HomePage from '@/pages/HomePage';
 import ResearchScroll from '@/pages/PublicationsPage';
 import LandingPageServicesPage from '@/pages/LandingPageServicesPage';
 import LearningsPage from '@/pages/LearningsPage';
+import AiRepositoryPage from '@/pages/AiRepositoryPage';
 import { pageview } from "./ga";
 import { useLocation } from "react-router-dom";
 
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/publications" element={<ResearchScroll />} />
           <Route path="/services" element={<LandingPageServicesPage />} />
           <Route path="/learnings" element={<LearningsPage />} />
+          <Route path="/ai" element={<AiRepositoryPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
