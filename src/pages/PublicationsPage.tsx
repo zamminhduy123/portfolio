@@ -2,22 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { Terminal, AlertTriangle, Cpu, Radio, ShieldCheck, ExternalLink, FileText, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 
-import { FEATURED_PUBLICATIONS } from "@/const/publications";
-
-const publications = FEATURED_PUBLICATIONS;
+import { Publications } from "@/components/home/Publications";
 
 
 // --- STYLES ---
 const COLORS = {
   bg: "bg-[#ffffff]",
   text: "text-[#111111]",
-  accentRed: "#ff4d4d",
-  accentGreen: "#00c853",
-  blueprint: "#3b82f6", // A subtle technical blue for the physical layer
+  accentRed: "#E11D48",
+  accentGreen: "#1FA97A",
+  blueprint: "#0A66FF", // A subtle technical blue for the physical layer
 };
 
 const FONTS = {
-  serif: "font-serif",
+  serif: "font-semibold tracking-[-0.025em] text-[#0B0B0C]",
   mono: "font-mono",
   sans: "font-sans",
 };
@@ -611,65 +609,26 @@ function AnimatedSection({ children, className = "", delay = 0 }: { children: Re
 
 const IntroSection = () => {
   return (
-    <section className="relative h-[calc(100vh-10rem)] flex flex-col items-center justify-center overflow-hidden bg-white">
-      
-      {/* Background Decor: Subtle Moving Grids */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] bg-size-[32px_32px] opacity-50"></div>
-      
-      {/* Animated Decor Circles */}
-      <motion.div 
-        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.1, 0.3] }} 
-        transition={{ duration: 8, repeat: Infinity }}
-        className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-50 rounded-full blur-3xl"
-      />
-      <motion.div 
-        animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.1, 0.3] }} 
-        transition={{ duration: 6, repeat: Infinity, delay: 1 }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-50 rounded-full blur-3xl"
-      />
-
-      {/* Main Content */}
-      <div className="relative z-10 text-center px-4 max-w-3xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <div className="inline-flex items-center space-x-2 bg-gray-50 border border-gray-200 rounded-full px-4 py-1.5 mb-6">
-            <ShieldCheck size={14} className="text-red-600"/>
-            <span className={`text-xs font-bold tracking-wider text-gray-600 uppercase ${FONTS.mono}`}>
-              Cybersecurity Research
-            </span>
-          </div>
-        </motion.div>
-
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className={`text-5xl md:text-7xl font-bold mb-6 text-gray-900 ${FONTS.serif} leading-tight`}
-        >
-          Securing In-Vehicle Networks
-        </motion.h1>
-
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className={`text-lg md:text-xl text-gray-500 mb-10 leading-relaxed ${FONTS.sans}`}
-        >
-          Modern vehicles are computers on wheels. I research how <span className="text-red-700 font-semibold">Deep Learning</span> can detect anomalies in CAN Bus traffic to prevent cyberattacks.
-        </motion.p>
-      </div>
-
-      {/* Scroll Indicator */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 10, 0] }}
-        transition={{ delay: 1, duration: 2, repeat: Infinity }}
-        className="absolute bottom-12 flex flex-col items-center gap-2 text-gray-400"
+    <section className="relative flex h-[calc(100svh-4rem)] flex-col items-center justify-center bg-white px-6 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <span className={`text-xs uppercase tracking-widest ${FONTS.mono}`}>Scroll to Explore</span>
+        <h1 className="mx-auto max-w-[15ch] text-balance text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B0B0C] md:text-7xl">
+          Keeping cars safe <span className="text-black/45">from hackers.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-xl text-balance text-lg leading-relaxed text-black/65 md:text-xl">
+          Modern vehicles are computers on wheels. I research how deep learning can notice strange messages on a car’s network and stop cyberattacks.
+        </p>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8, duration: 0.6 }}
+        className="absolute bottom-10 flex flex-col items-center gap-1.5 text-[15px] text-black/60"
+      >
+        Scroll to see how it works
         <ChevronDown size={20} />
       </motion.div>
     </section>
@@ -709,7 +668,7 @@ export default function ResearchScroll() {
         <IntroSection />
         <div className="flex flex-col md:flex-row w-full max-w-7xl mx-auto">
             {/* RIGHT: VIZ */}
-            <div className="sticky top-0 h-[55vh] md:h-[calc(100vh-5rem)] bg-white flex items-center justify-center w-full md:w-2/3">
+            <div className="sticky top-16 h-[50vh] md:h-[calc(100vh-4rem)] bg-white flex items-center justify-center w-full md:w-2/3">
                 <UnifiedVisualization step={currentStep} />
             </div>
             {/* LEFT: TEXT */}
@@ -721,10 +680,10 @@ export default function ResearchScroll() {
                     className="step-trigger min-h-screen flex flex-col justify-center px-8 md:px-12 pointer-events-auto transition-opacity duration-500"
                     style={{ opacity: currentStep === step.id ? 1 : 0.3 }}
                     >
-                    <div className="bg-white/90 backdrop-blur-sm p-6 rounded-xl border border-gray-100 shadow-sm">
+                    <div className="bg-[#F4F5F7] p-7 md:p-8 rounded-[2rem]">
                         <h2 className={`text-3xl mb-4 ${FONTS.serif}`}>{step.title}</h2>
                         <div
-                        className={`text-lg leading-relaxed text-gray-600 ${FONTS.sans}`}
+                        className={`text-base md:text-[17px] leading-relaxed text-black/65 ${FONTS.sans}`}
                         >
                         {step.content}
                         </div>
@@ -736,72 +695,7 @@ export default function ResearchScroll() {
 
 
         </div>
-      <section
-        className="py-32 bg-card/30 relative"
-        data-testid="section-publications"
-      >
-        <div className="absolute inset-0 bg-grid opacity-20" />
-        <div className="container mx-auto px-6 relative z-10">
-          <AnimatedSection>
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-200 border border-[hsl(0,84%,60%)]/30 rounded-full mb-6">
-                <FileText className="w-4 h-4 text-[hsl(0,84%,60%)]" />
-                <span className="text-sm font-mono text-[hsl(0,84%,60%)]">
-                  Research Output
-                </span>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">
-                Featured <span className="bg-red-200">Publications</span>
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                Peer-reviewed papers published in top security and automotive
-                venues
-              </p>
-            </div>
-          </AnimatedSection>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {publications.map((pub, i) => (
-              <AnimatedSection key={pub.id} delay={i * 0.1}>
-                <motion.a
-                  href={pub.link}
-                  className="block p-6 bg-card/80 backdrop-blur-sm rounded-xl border border-border hover:border-[hsl(0,84%,60%)]/50 transition-all group"
-                  whileHover={{ y: -4 }}
-                  data-testid={`publication-card-${pub.id}`}
-                >
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <div>
-                      <span className="text-xs font-mono text-[hsl(0,84%,60%)]">
-                        {pub.year}
-                      </span>
-                      <h3 className="text-lg font-semibold mt-1 group-hover:text-[hsl(0,84%,60%)] transition-colors">
-                        {pub.title}
-                      </h3>
-                    </div>
-                    <ExternalLink className="w-5 h-5 text-muted-foreground group-hover:text-[hsl(0,84%,60%)] transition-colors shrink-0" />
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-4 italic">
-                    {pub.venue}
-                  </p>
-                  <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
-                    {pub.abstract}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {pub.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2 py-1 text-xs bg-muted rounded-md text-muted-foreground"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </motion.a>
-              </AnimatedSection>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Publications />
     </div>
   );
 }

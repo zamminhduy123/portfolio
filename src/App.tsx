@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react';
 import { Header } from '@/components/Header';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { Footer } from '@/components/Footer';
-import { CustomCursor } from '@/components/CustomCursor';
-import { GrainTexture } from '@/components/GrainTexture';
+import { CornerChat } from '@/components/CornerChat';
 
 import HomePage from '@/pages/HomePage';
 import ResearchScroll from '@/pages/PublicationsPage';
@@ -31,11 +30,6 @@ export default function App() {
   return (
     <div className={theme === "dark" ? "dark" : ""}>
       <div className="min-h-screen bg-white dark:bg-[#0B0B0C] text-[#0B0B0C] dark:text-[#F5F5F5] transition-colors duration-300 relative flex flex-col">
-        <div className="hidden md:block">
-          <CustomCursor />
-        </div>
-
-        <GrainTexture />
         <Header theme={theme} toggleTheme={toggleTheme} />
 
         <Routes>
@@ -48,6 +42,7 @@ export default function App() {
         </Routes>
 
         <Footer />
+        <CornerChat />
       </div>
     </div>
   );

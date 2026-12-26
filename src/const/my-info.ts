@@ -1,6 +1,6 @@
 export const NAME = "Duy Nguyen";
-export const EMAIL = "ntmduy123@gmail.com.com";
-export const RESUME_URL = "https://yourdomain.com/resume.pdf";
+export const EMAIL = "ntmduy123@gmail.com";
+export const RESUME_URL = "/cv.pdf";
 export const PHONE_NUMBER = "+84 335 452 060";
 export const LOCATION = "Ho Chi Minh City, Vietnam";
 export const SOCIAL_LINKS = {

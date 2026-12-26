@@ -105,11 +105,11 @@ function DemoBody({
     <div className="h-60 space-y-3 overflow-hidden px-5 py-4 font-mono text-[13px] leading-relaxed">
       {/* Prompt: the untyped remainder stays in the flow (invisible) so wrapping never shifts. */}
       <p className="min-h-[2.8rem] break-words text-black/80 dark:text-white/80">
-        <span className="mr-2 text-[#E11D48]">›</span>
+        <span className="mr-2 text-[#0A66FF]">›</span>
         {full.slice(0, chars)}
         {!reduce && stage === 0 && (
           <span aria-hidden className="relative inline-block w-0">
-            <span className="absolute -top-0.5 left-0 h-4 w-[2px] animate-pulse bg-[#E11D48]" />
+            <span className="absolute -top-0.5 left-0 h-4 w-[2px] animate-pulse bg-[#0A66FF]" />
           </span>
         )}
         <span className="opacity-0">{full.slice(chars)}</span>
@@ -119,7 +119,7 @@ function DemoBody({
         <motion.p {...fade} className="flex items-center gap-2 text-black/60 dark:text-white/60">
           <motion.span
             aria-hidden
-            className="h-1.5 w-1.5 rounded-full bg-[#E11D48]"
+            className="h-1.5 w-1.5 rounded-full bg-[#0A66FF]"
             animate={reduce || stage >= total ? undefined : { opacity: [1, 0.3, 1], scale: [1, 1.4, 1] }}
             transition={{ duration: 1.2, repeat: Infinity }}
           />
@@ -141,7 +141,7 @@ function DemoBody({
 
       {stage >= total && (
         <motion.p {...fade} className="font-semibold text-black dark:text-white">
-          <span className="mr-2 text-[#E11D48]">✓</span>
+          <span className="mr-2 text-[#0A66FF]">✓</span>
           {demo.result}
         </motion.p>
       )}
@@ -189,12 +189,12 @@ export function SkillDemo({
         className="pointer-events-none absolute -inset-y-10 inset-x-0 -z-10 md:-inset-10"
         style={{
           background:
-            "radial-gradient(closest-side, rgba(225,29,72,0.07), transparent)",
+            "radial-gradient(closest-side, rgba(10,102,255,0.09), transparent)",
         }}
       />
 
       <div
-        className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_24px_48px_-24px_rgba(0,0,0,0.25)] dark:border-[#222222] dark:bg-[#0B0B0C]"
+        className="overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-black/[0.06] shadow-[0_24px_70px_-24px_rgba(20,28,50,0.3)] dark:border-[#222222] dark:bg-[#0B0B0C]"
         aria-label={`Demo: Claude using the ${skill.name} skill`}
       >
         <div className="flex items-center gap-1.5 border-b border-black/10 px-4 py-2.5 dark:border-[#222222]">
@@ -235,14 +235,14 @@ export function SkillDemo({
               key={s.id}
               onClick={() => select(i)}
               aria-pressed={on}
-              className={`flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-[11px] transition-colors ${
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors cursor-pointer ${
                 on
-                  ? "bg-black/5 text-black dark:bg-white/10 dark:text-white"
-                  : "text-black/40 hover:text-black dark:text-white/40 dark:hover:text-white"
+                  ? "bg-[#F2F2F4] text-black dark:bg-white/10 dark:text-white"
+                  : "text-black/60 hover:text-black dark:text-white/40 dark:hover:text-white"
               }`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${on ? "bg-[#E11D48]" : "bg-black/15 dark:bg-white/20"}`}
+                className={`h-1.5 w-1.5 rounded-full ${on ? "bg-[#0A66FF]" : "bg-black/15 dark:bg-white/20"}`}
               />
               {s.name}
             </button>

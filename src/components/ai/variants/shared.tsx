@@ -72,18 +72,12 @@ export function GroupHeading({
       className={
         stacked
           ? "flex flex-col gap-0.5"
-          : "mb-2.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5"
+          : "mb-8 flex flex-wrap items-baseline gap-x-3 gap-y-0.5"
       }
     >
-      <h2 className="text-base font-semibold tracking-tight md:text-lg">
-        {group.title}
-        <span className="ml-2 font-mono text-xs font-normal text-black/35 dark:text-white/35">
-          {group.skills.length}
-        </span>
+      <h2 className="text-balance text-3xl font-semibold tracking-[-0.03em] text-[#0B0B0C] md:text-4xl">
+        {group.title}. <span className="text-black/45">{group.subtitle}.</span>
       </h2>
-      <span className="text-xs text-black/40 dark:text-white/40">
-        {group.subtitle}
-      </span>
     </div>
   );
 }
@@ -91,9 +85,9 @@ export function GroupHeading({
 export function UsageLine({ usage, className = "" }: { usage: string; className?: string }) {
   return (
     <p
-      className={`border-l-2 border-[#E11D48] pl-3 text-xs leading-relaxed text-black/60 dark:text-white/60 ${className}`}
+      className={`border-l-2 border-[#0A66FF] pl-3 text-sm leading-relaxed text-black/60 dark:text-white/60 ${className}`}
     >
-      <span className="mb-0.5 block font-mono text-[10px] uppercase tracking-wider text-black/40 dark:text-white/40">
+      <span className="mb-0.5 block text-sm font-medium text-[#0B0B0C]">
         How I use it
       </span>
       {usage}
@@ -128,7 +122,7 @@ export function Arrow({ className = "" }: { className?: string }) {
   return (
     <ArrowUpRight
       aria-hidden
-      className={`h-4 w-4 shrink-0 text-black/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#E11D48] dark:text-white/30 ${className}`}
+      className={`h-4 w-4 shrink-0 text-black/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0A66FF] dark:text-white/30 ${className}`}
     />
   );
 }

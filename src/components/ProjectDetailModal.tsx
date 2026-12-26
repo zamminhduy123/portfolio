@@ -8,7 +8,6 @@ import {
   ChevronRight,
   Play,
   ImageIcon,
-  Zap,
   ArrowUpRight,
 } from "lucide-react";
 import type { Project } from "@/const/projects";
@@ -88,7 +87,7 @@ export function ProjectDetailModal({
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="relative w-full max-w-6xl max-h-[90vh] bg-white rounded-3xl overflow-hidden pointer-events-auto"
+              className="relative w-full max-w-6xl max-h-[90vh] bg-white rounded-[2rem] overflow-hidden pointer-events-auto"
               initial={{ scale: 0.9, y: 40, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 40, opacity: 0 }}
@@ -108,7 +107,7 @@ export function ProjectDetailModal({
               {/* Left-Right layout (column on mobile) */}
               <div className="flex flex-col md:flex-row max-h-[90vh]">
                 {/* LEFT: Media */}
-                <div className="w-full md:w-3/5 bg-black shrink-0">
+                <div className="w-full md:w-3/5 bg-[#F4F5F7] shrink-0">
                   {media.length > 0 ? (
                     <div className="relative w-full h-64 md:h-full min-h-60 md:min-h-125">
                       <AnimatePresence mode="wait">
@@ -122,7 +121,7 @@ export function ProjectDetailModal({
                         >
                           {media[activeMediaIndex].type === "video" ? (
                             media[activeMediaIndex].useEmbed ? (
-                              <div className="flex items-center justify-center w-full h-full bg-black">
+                              <div className="flex items-center justify-center w-full h-full bg-[#F4F5F7]">
                                 <iframe
                                   src={media[activeMediaIndex].src}
                                   className="w-full aspect-video max-h-full"
@@ -134,7 +133,7 @@ export function ProjectDetailModal({
                             ) : (
                               <video
                                 src={media[activeMediaIndex].src}
-                                className="w-full h-full object-contain bg-black"
+                                className="w-full h-full object-contain bg-[#F4F5F7]"
                                 controls
                                 autoPlay
                                 muted
@@ -145,7 +144,7 @@ export function ProjectDetailModal({
                             <img
                               src={media[activeMediaIndex].src}
                               alt={media[activeMediaIndex].alt || project.title}
-                              className="w-full h-full object-contain bg-black"
+                              className="w-full h-full object-contain bg-[#F4F5F7]"
                             />
                           )}
                         </motion.div>
@@ -195,15 +194,15 @@ export function ProjectDetailModal({
                       {/* Media type badge */}
                       <div className="absolute top-3 left-3 flex gap-2">
                         {media[activeMediaIndex].type === "video" ? (
-                          <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 text-white text-xs font-mono">
+                          <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 text-white text-xs">
                             <Play className="w-3 h-3" /> Video
                           </span>
                         ) : (
-                          <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 text-white text-xs font-mono">
+                          <span className="flex items-center gap-1 px-2 py-1 rounded-full bg-black/60 text-white text-xs">
                             <ImageIcon className="w-3 h-3" /> Image
                           </span>
                         )}
-                        <span className="px-2 py-1 rounded-full bg-black/60 text-white text-xs font-mono">
+                        <span className="px-2 py-1 rounded-full bg-black/60 text-white text-xs">
                           {activeMediaIndex + 1}/{media.length}
                         </span>
                       </div>
@@ -211,55 +210,13 @@ export function ProjectDetailModal({
                   ) : (
                     /* Placeholder when no media */
                     <div className="relative w-full h-48 md:h-full min-h-50 md:min-h-125 flex items-center justify-center overflow-hidden">
-                      <motion.div
-                        className="text-8xl md:text-9xl"
-                        animate={{
-                          rotate: [0, -5, 5, 0],
-                          scale: [1, 1.05, 1],
-                        }}
-                        transition={{
-                          duration: 3,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      >
-                        {project.emoji}
-                      </motion.div>
-
-                      {/* Animated background dots */}
-                      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                        {Array.from({ length: 20 }).map((_, i) => (
-                          <motion.div
-                            key={i}
-                            className="absolute w-1 h-1 rounded-full bg-white/10"
-                            style={{
-                              left: `${Math.random() * 100}%`,
-                              top: `${Math.random() * 100}%`,
-                            }}
-                            animate={{
-                              opacity: [0, 0.5, 0],
-                              scale: [0, 1.5, 0],
-                            }}
-                            transition={{
-                              duration: 2 + Math.random() * 3,
-                              repeat: Infinity,
-                              delay: Math.random() * 2,
-                            }}
-                          />
-                        ))}
-                      </div>
+                      <div className="text-sm text-black/45">No preview media</div>
 
                       {/* Featured badge */}
                       {project.featured && (
-                        <motion.div
-                          className="absolute top-4 right-4 bg-[hsl(0,84%,60%)] text-white px-3 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1.5"
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          transition={{ type: "spring", delay: 0.2 }}
-                        >
-                          <Zap className="w-3 h-3" />
-                          HOT
-                        </motion.div>
+                        <div className="absolute top-4 right-4 bg-white/15 border border-white/20 text-white px-2.5 py-1 rounded-md text-[11px] font-mono">
+                          Featured
+                        </div>
                       )}
 
                       {/* Thumbnail strip at bottom */}
@@ -308,9 +265,8 @@ export function ProjectDetailModal({
                     className="mb-4"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="text-2xl">{project.emoji}</span>
                       <div className="flex-1 min-w-0 pr-6">
-                        <h2 className="text-xl md:text-2xl font-bold tracking-tight leading-tight">
+                        <h2 className="text-2xl md:text-[1.75rem] font-semibold tracking-[-0.025em] leading-tight text-balance">
                           {project.title}
                         </h2>
                         <div className="flex flex-wrap gap-1.5 mt-2">
@@ -319,9 +275,9 @@ export function ProjectDetailModal({
                             .map((cat) => (
                               <span
                                 key={cat}
-                                className="px-2 py-0.5 rounded-md bg-black/5 text-black/50 text-[10px] font-mono uppercase"
+                                className="px-2.5 py-0.5 rounded-full bg-[#F2F2F4] text-black/60 text-xs"
                               >
-                                {cat}
+                                {({ aiml: "AI", swe: "Software", research: "Research" } as Record<string, string>)[cat] ?? cat}
                               </span>
                             ))}
                         </div>
@@ -345,10 +301,10 @@ export function ProjectDetailModal({
                     transition={{ delay: 0.2 }}
                     className="mb-5"
                   >
-                    <h3 className="font-mono text-[10px] text-black/40 uppercase tracking-wider mb-2">
+                    <h3 className="text-sm font-semibold text-[#0B0B0C] mb-2">
                       About
                     </h3>
-                    <p className="text-sm leading-relaxed text-black/70">
+                    <p className="text-[15px] leading-relaxed text-black/70">
                       {description}
                     </p>
                   </motion.div>
@@ -360,14 +316,14 @@ export function ProjectDetailModal({
                     transition={{ delay: 0.25 }}
                     className="mb-5"
                   >
-                    <h3 className="font-mono text-[10px] text-black/40 uppercase tracking-wider mb-2">
-                      Tech Stack
+                    <h3 className="text-sm font-semibold text-[#0B0B0C] mb-2">
+                      Built with
                     </h3>
                     <div className="flex flex-wrap gap-1.5">
                       {project.tech.map((tech, i) => (
                         <motion.span
                           key={tech}
-                          className="px-3 py-1.5 rounded-lg bg-black/5 text-black/70 text-xs font-mono hover:bg-black hover:text-white transition-colors cursor-default"
+                          className="px-3 py-1.5 rounded-full bg-[#F2F2F4] text-black/75 text-[13px]"
                           initial={{ opacity: 0, scale: 0.8 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: 0.3 + i * 0.04 }}
@@ -387,20 +343,20 @@ export function ProjectDetailModal({
                       transition={{ delay: 0.3 }}
                       className="mb-5"
                     >
-                      <h3 className="font-mono text-[10px] text-black/40 uppercase tracking-wider mb-2">
-                        Key Metrics
+                      <h3 className="text-sm font-semibold text-[#0B0B0C] mb-2">
+                        Highlights
                       </h3>
                       <div className="space-y-2">
                         {project.metrics.map((metric, i) => (
                           <motion.div
                             key={i}
-                            className="flex items-center gap-2 p-2.5 rounded-lg bg-black/5"
+                            className="flex items-center gap-2.5 py-1"
                             initial={{ opacity: 0, x: -15 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: 0.35 + i * 0.06 }}
                           >
-                            <div className="w-1.5 h-1.5 rounded-full bg-[hsl(0,84%,60%)] shrink-0" />
-                            <span className="font-mono text-xs text-black/70">
+                            <div className="w-1.5 h-1.5 rounded-full bg-[#0A66FF] shrink-0" />
+                            <span className="text-[15px] text-black/70">
                               {metric}
                             </span>
                           </motion.div>
@@ -421,7 +377,7 @@ export function ProjectDetailModal({
                         href={project.links.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="group/link flex items-center gap-2 px-4 py-2 rounded-xl bg-black text-white text-xs font-medium hover:bg-[hsl(0,84%,60%)] transition-colors"
+                        className="group/link flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B0B0C] text-white text-sm font-medium hover:bg-black/85 transition-colors"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                       >
@@ -435,7 +391,7 @@ export function ProjectDetailModal({
                         href={project.links.live}
                         target="_blank"
                         rel="noreferrer"
-                        className="group/link flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-black text-black text-xs font-medium hover:bg-black hover:text-white transition-colors"
+                        className="group/link flex items-center gap-2 px-4 py-2 rounded-full bg-[#0A66FF] text-white text-sm font-medium hover:bg-[#0052D9] transition-colors"
                         whileHover={{ scale: 1.03, y: -1 }}
                         whileTap={{ scale: 0.97 }}
                       >
@@ -450,7 +406,7 @@ export function ProjectDetailModal({
                           href={project.links.caseStudy}
                           target="_blank"
                           rel="noreferrer"
-                          className="group/link flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-black/20 text-black/60 text-xs font-medium hover:border-black hover:text-black transition-colors"
+                          className="group/link flex items-center gap-2 px-4 py-2 rounded-full bg-[#F2F2F4] text-[#0B0B0C] text-sm font-medium hover:bg-[#E8E8EB] transition-colors"
                           whileHover={{ scale: 1.03, y: -1 }}
                           whileTap={{ scale: 0.97 }}
                         >

@@ -11,6 +11,7 @@ export type Publication = {
   year: number;
   authors: string[];
   first: boolean;
+  /** What the paper does, in plain words. */
   vibes: string;
   links: PublicationLink;
 };
@@ -28,7 +29,7 @@ export const PUBLICATIONS: Publication[] = [
     year: 2025,
     authors: ["Nguyen T. M. Duy", "H. B. T. Huy", "P. Van Phu", "T. D. Le", "D. Kim."],
     first: true,
-    vibes: "hmmm this one idk :))",
+    vibes: "Recognizes different attacks on a car’s network, even with only a few examples of each.",
     links: { pdf: "https://doi.org/10.1016/j.knosys.2025.114436" },
   },
   {
@@ -39,7 +40,7 @@ export const PUBLICATIONS: Publication[] = [
     year: 2025,
     authors: ["Nguyen T. M. Duy", "D. Kim", "et al."],
     first: true,
-    vibes: "just a submission for now but hoping for the best",
+    vibes: "Notices attacks it has never seen before, instead of forcing them into a type it knows.",
     links: { pdf: "#" },
   },
   {
@@ -50,7 +51,7 @@ export const PUBLICATIONS: Publication[] = [
     year: 2024,
     authors: ["T. D. Le", "N. T. M. Duy", "H. B. T. Huy", "P. Van Phu", "H. T. Doan", "D. Kim."],
     first: false,
-    vibes: "lowkey just helped with the model training",
+    vibes: "Finds electricity theft hidden in smart-grid data. I worked on the model training.",
     links: { pdf: "https://doi.org/10.1016/j.engappai.2025.111333", bibtex: "#" },
   },
 ];

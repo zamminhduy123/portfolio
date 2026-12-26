@@ -1,74 +1,93 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { FileText, Quote, Code, Sparkles, ExternalLink, ArrowUpRight, Zap } from "lucide-react";
+import { FileText, Quote, Code, ArrowUpRight } from "lucide-react";
 import { PUBLICATIONS, type Publication } from "@/const/publications";
 
-function PublicationCard({ pub, index }: { pub: Publication; index: number }) {
-  const [isHovered, setIsHovered] = useState(false);
+const isDuyAuthor = (name: string) =>
+  name.includes("M. Duy");
 
+function PublicationCard({ pub, index }: { pub: Publication; index: number }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ delay: index * 0.06, duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
       className="group relative"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       data-testid={`card-publication-${pub.id}`}
     >
-      <div className={`
-        relative p-6 md:p-8 rounded-2xl border-2 transition-all duration-300
-        ${pub.first 
-          ? 'border-black bg-black text-white' 
-          : 'border-black/10 bg-white hover:border-black/30'
-        }
-        ${isHovered ? '-translate-y-1' : ''}
-      `}>
-        {pub.first && (
-          <motion.div 
-            className="absolute -top-3 -right-3 bg-[hsl(0,84%,60%)] text-white px-3 py-1 rounded-full text-xs font-mono font-bold flex items-center gap-1.5 shadow-lg"
-            animate={{ rotate: isHovered ? [0, -3, 3, 0] : 0 }}
-            transition={{ duration: 0.4 }}
-            data-testid={`badge-first-${pub.id}`}
-          >
-            <Sparkles className="w-3 h-3" />
-            FIRE
-          </motion.div>
-        )}
-
+      <div
+        className={`relative p-6 md:p-7 rounded-2xl border transition-[transform,border-color] duration-200 hover:-translate-y-0.5 ${
+          pub.first
+            ? "border-[#0B0B0C] bg-[#0B0B0C] text-white"
+            : "border-black/10 bg-white hover:border-black/30"
+        }`}
+      >
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between gap-4">
-            <div className="flex-1">
-              <div className="flex items-center gap-2 mb-2">
-                <span className={`font-mono text-xs px-2 py-0.5 rounded ${pub.first ? 'bg-white/20' : 'bg-black/5'}`}>
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                <span
+                  className={`font-mono text-[11px] px-2 py-0.5 rounded-md ${
+                    pub.first ? "bg-white/15 text-white/90" : "bg-black/[0.04] text-black/65"
+                  }`}
+                >
                   {pub.venue}
                 </span>
-                <span className={`font-mono text-xs ${pub.first ? 'text-white/60' : 'text-black/40'}`}>
+                <span
+                  className={`font-mono text-[11px] tabular-nums ${
+                    pub.first ? "text-white/55" : "text-black/45"
+                  }`}
+                >
                   {pub.year}
                 </span>
+                {pub.first && (
+                  <span
+                    className="font-mono text-[11px] text-[#FB7185]"
+                    data-testid={`badge-first-${pub.id}`}
+                  >
+                    First author
+                  </span>
+                )}
               </div>
-              
-              <h3 className={`font-bold text-lg md:text-xl leading-tight mb-2 ${pub.first ? 'text-white' : 'text-black'}`}>
+
+              <h3
+                className={`font-semibold text-lg md:text-xl leading-snug mb-2 ${
+                  pub.first ? "text-white" : "text-[#0B0B0C]"
+                }`}
+              >
                 {pub.title}
               </h3>
-              
-              <p className={`text-sm font-mono ${pub.first ? 'text-white/50' : 'text-black/40'}`}>
-                "{pub.vibes}"
-              </p>
+
+              {pub.vibes && (
+                <p
+                  className={`text-xs font-mono ${
+                    pub.first ? "text-white/45" : "text-black/45"
+                  }`}
+                >
+                  {pub.vibes}
+                </p>
+              )}
             </div>
 
-            <motion.div
-              animate={{ x: isHovered ? 4 : 0, y: isHovered ? -4 : 0 }}
-              className={`hidden md:flex ${pub.first ? 'text-white/30' : 'text-black/20'}`}
-            >
-              <ArrowUpRight className="w-6 h-6" />
-            </motion.div>
+            {pub.links.pdf && pub.links.pdf !== "#" && (
+              <a
+                href={pub.links.pdf}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${pub.title}`}
+                className={`hidden md:flex transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                  pub.first ? "text-white/45 hover:text-white" : "text-black/30 hover:text-black"
+                }`}
+              >
+                <ArrowUpRight className="w-5 h-5" />
+              </a>
+            )}
           </div>
 
-          <div className={`text-sm ${pub.first ? 'text-white/70' : 'text-black/60'}`}>
+          <div className={`text-sm ${pub.first ? "text-white/70" : "text-black/60"}`}>
             {pub.authors.map((author, i) => (
               <span key={i}>
-                <span className={author === "Your Name" ? "font-bold" : ""}>
+                <span className={isDuyAuthor(author) ? "font-semibold underline underline-offset-4" : ""}>
                   {author}
                 </span>
                 {i < pub.authors.length - 1 && ", "}
@@ -76,63 +95,54 @@ function PublicationCard({ pub, index }: { pub: Publication; index: number }) {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2 pt-2">
-            {pub.links.pdf && (
-              <motion.a
+          <div className="flex flex-wrap gap-2 pt-1">
+            {pub.links.pdf && pub.links.pdf !== "#" && (
+              <a
                 href={pub.links.pdf}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`
-                  inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium
-                  transition-colors duration-200
-                  ${pub.first 
-                    ? 'bg-white text-black hover:bg-white/90' 
-                    : 'bg-black text-white hover:bg-black/80'
-                  }
-                `}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
+                  pub.first
+                    ? "bg-white text-[#0B0B0C] hover:bg-white/90"
+                    : "bg-[#0B0B0C] text-white hover:bg-black/85"
+                }`}
                 data-testid={`link-pdf-${pub.id}`}
               >
                 <FileText className="w-3.5 h-3.5" />
-                PDF
-              </motion.a>
+                Paper
+              </a>
             )}
-            {pub.links.bibtex && (
-              <motion.a
+            {pub.links.bibtex && pub.links.bibtex !== "#" && (
+              <a
                 href={pub.links.bibtex}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`
-                  inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium
-                  border transition-colors duration-200
-                  ${pub.first 
-                    ? 'border-white/30 text-white hover:bg-white/10' 
-                    : 'border-black/20 text-black hover:bg-black/5'
-                  }
-                `}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border transition-colors ${
+                  pub.first
+                    ? "border-white/25 text-white hover:bg-white/10"
+                    : "border-black/15 text-black hover:bg-black/[0.03]"
+                }`}
                 data-testid={`link-bibtex-${pub.id}`}
               >
                 <Quote className="w-3.5 h-3.5" />
                 BibTeX
-              </motion.a>
+              </a>
             )}
-            {pub.links.code && (
-              <motion.a
+            {pub.links.code && pub.links.code !== "#" && (
+              <a
                 href={pub.links.code}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`
-                  inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium
-                  border transition-colors duration-200
-                  ${pub.first 
-                    ? 'border-white/30 text-white hover:bg-white/10' 
-                    : 'border-black/20 text-black hover:bg-black/5'
-                  }
-                `}
+                target="_blank"
+                rel="noreferrer"
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border transition-colors ${
+                  pub.first
+                    ? "border-white/25 text-white hover:bg-white/10"
+                    : "border-black/15 text-black hover:bg-black/[0.03]"
+                }`}
                 data-testid={`link-code-${pub.id}`}
               >
                 <Code className="w-3.5 h-3.5" />
                 Code
-              </motion.a>
+              </a>
             )}
           </div>
         </div>
@@ -142,73 +152,27 @@ function PublicationCard({ pub, index }: { pub: Publication; index: number }) {
 }
 
 export function Publications() {
-  const firstCount = PUBLICATIONS.filter(p => p.first).length;
+  const firstCount = PUBLICATIONS.filter((p) => p.first).length;
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-20 py-16 md:py-32">
-        <motion.header 
-          className="mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <motion.div 
-              className="w-2 h-2 rounded-full bg-[hsl(0,84%,60%)]"
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-            />
-            <span className="font-mono text-sm text-black/50 uppercase tracking-wider">
-              Research output
-            </span>
-          </div>
-
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+    <section id="publications" className="bg-white border-t border-black/5">
+      <div className="max-w-7xl mx-auto px-6 md:px-20 py-20 md:py-28">
+        <header className="mb-12">
+          <p className="font-mono text-xs text-black/45 mb-2">Research output</p>
+          <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-[#0B0B0C] mb-3">
             Publications
-          </h1>
-          
-          <p className="text-lg md:text-xl text-black/60 max-w-xl leading-relaxed">
-            Papers I've shipped to the academic world. 
-            <span className="text-black/40 block mt-1 font-mono text-sm">
-              ({firstCount} bangers, {PUBLICATIONS.length - firstCount} solid contributions)
-            </span>
+          </h2>
+          <p className="text-base text-black/60 max-w-xl leading-relaxed tabular-nums">
+            {firstCount} first-author papers and {PUBLICATIONS.length - firstCount} co-authored contribution.
           </p>
+        </header>
 
-          <motion.div 
-            className="mt-8 flex items-center gap-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-          >
-            <div className="flex items-center gap-2 text-sm">
-              <div className="w-4 h-4 rounded bg-black" />
-              <span className="text-black/50 font-mono">= first author</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm">
-              <div className="w-4 h-4 rounded border-2 border-black/10 bg-white" />
-              <span className="text-black/50 font-mono">= support</span>
-            </div>
-          </motion.div>
-        </motion.header>
-
-        <div className="space-y-6">
+        <div className="space-y-5">
           {PUBLICATIONS.map((pub, index) => (
             <PublicationCard key={pub.id} pub={pub} index={index} />
           ))}
         </div>
-
-        <motion.footer 
-          className="mt-16 pt-8 border-t border-black/10 text-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
-          <p className="font-mono text-sm text-black/40">
-            more papers loading... (reviewers willing)
-          </p>
-        </motion.footer>
       </div>
-    </div>
+    </section>
   );
 }

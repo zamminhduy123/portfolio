@@ -1,23 +1,34 @@
-import { useState, useEffect } from 'react';
-// import { Hero } from '@/components/Hero2';
-import { Hero} from '@/components/HeroChat';
-import { About } from '@/components/About2';
-import { Projects } from '@/components/Projects2';
-import { Experiences } from '@/components/Experience2';
-import { Publications } from '@/components/Publications2';
-import { Skills } from '@/components/Skills';
-import { Contact } from '@/components/Contact';
+import { useEffect, useRef } from "react";
+import { Hero } from "@/components/HeroJourney";
+import { About } from "@/components/home/About";
+import { Projects } from "@/components/home/Projects";
+import { Experiences } from "@/components/home/Experience";
+import { Publications } from "@/components/home/Publications";
+import { Skills } from "@/components/home/Skills";
+import { Contact } from "@/components/home/Contact";
+import { PagePath } from "@/components/home/PagePath";
 
 export default function HomePage() {
+  const story = useRef<HTMLDivElement>(null);
+
+  // Links such as /#projects from other pages land on the right section
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
+  }, []);
+
   return (
-    <main>
+    <main className="bg-white">
       <Hero />
-      <About />
-      <Projects />
-      <Experiences />
-      <Publications />
-      <Skills />
-      <Contact />
+      <div ref={story} className="relative">
+        <PagePath within={story} />
+        <About />
+        <Projects />
+        <Experiences />
+        <Publications />
+        <Skills />
+        <Contact />
+      </div>
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import { Sun, Moon, Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { NAME } from "@/const/my-info";
@@ -12,7 +12,7 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { label: "About me", to: "/" },
+    { label: "Home", to: "/" },
     { label: "Services", to: "/services" },
     { label: "AI Repository", to: "/ai" },
     { label: "Publications", to: "/publications" },
@@ -20,16 +20,16 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
   ];
 
   const linkBase =
-    "text-sm hover:text-[#E11D48] transition-colors relative group";
+    "text-sm text-black/65 hover:text-black transition-colors relative";
 
-  const linkActive = "text-[#E11D48]";
+  const linkActive = "text-[#0B0B0C] font-medium";
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bgheader-white/80 dark:bg-[#0B0B0C]/80 border-b border-[#E6E6E6] dark:border-[#222222] transition-colors duration-300">
+    <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-black/[0.07]">
       <div className="max-w-7xl mx-auto px-6 md:px-20">
-        <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 text-lg md:text-xl tracking-tight font-medium">
+          <Link to="/" className="flex items-center gap-3 text-lg tracking-[-0.02em] font-semibold text-[#0B0B0C]">
             {/* <img 
               src="/icon.ico" 
               alt="Logo" 
@@ -50,7 +50,6 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
                 }
               >
                 {link.label}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#E11D48] group-hover:w-full transition-all duration-300"></span>
               </NavLink>
             ))}
           </nav>
@@ -69,18 +68,17 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
               href="/cv.pdf"
               target="_blank"
               rel="noreferrer"
-              className="hidden md:flex items-center gap-2 px-4 md:px-6 py-2 md:py-2.5 bg-[#0B0B0C] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#0B0B0C] hover:bg-[#E11D48] dark:hover:bg-[#E11D48] dark:hover:text-[#F5F5F5] transition-colors text-sm rounded-lg"
+              className="hidden md:inline-flex items-center h-9 px-4 rounded-full bg-[#0B0B0C] text-white text-sm font-medium hover:bg-black/85 transition-colors"
             >
-              <Download size={16} />
-              <span className="hidden lg:inline">Download Résumé</span>
-              <span className="lg:hidden">Résumé</span>
+              Résumé
             </a>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 hover:bg-[#FAFAFA] dark:hover:bg-[#1a1a1a] rounded-lg transition-colors"
+              className="lg:hidden w-10 h-10 -mr-2 inline-flex items-center justify-center rounded-full hover:bg-black/[0.04] transition-colors cursor-pointer"
               aria-label="Toggle menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -89,7 +87,7 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#E6E6E6] dark:border-[#222222] py-4">
+          <div className="lg:hidden border-t border-black/[0.07] py-4">
             <nav className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <NavLink
@@ -98,7 +96,7 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
                   end={link.to === "/"}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `text-sm transition-colors py-2 hover:text-[#E11D48] ${
+                    `text-base transition-colors py-1.5 text-black/70 hover:text-black ${
                       isActive ? linkActive : ""
                     }`
                   }
@@ -111,10 +109,9 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
                 href="/cv.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 px-4 py-2.5 bg-[#0B0B0C] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#0B0B0C] hover:bg-[#E11D48] dark:hover:bg-[#E11D48] dark:hover:text-[#F5F5F5] transition-colors text-sm rounded-lg justify-center"
+                className="inline-flex items-center justify-center h-11 px-5 rounded-full bg-[#0B0B0C] text-white text-sm font-medium"
               >
-                <Download size={16} />
-                Download Résumé
+                Download résumé
               </a>
             </nav>
           </div>

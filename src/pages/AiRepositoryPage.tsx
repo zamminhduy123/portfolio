@@ -44,33 +44,19 @@ export default function AiRepositoryPage() {
 
   return (
     <main className="min-h-screen bg-white dark:bg-[#0B0B0C]">
-      <div className="mx-auto max-w-7xl px-6 py-8 md:px-20 md:py-12">
-        <header className="mb-12 grid items-center gap-10 md:mb-14 md:grid-cols-[1.1fr_0.9fr] md:gap-14">
+      <div className="mx-auto max-w-7xl px-6 pb-24 pt-14 md:px-20 md:pb-32 md:pt-20">
+        <header className="mb-20 grid items-center gap-10 md:mb-28 md:grid-cols-[1.1fr_0.9fr] md:gap-14">
           <div>
-            <motion.div {...enter(0)} className="mb-4 flex items-center gap-3">
-              <motion.div
-                animate={reduce ? undefined : { rotate: [0, 360] }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="h-2.5 w-2.5 rounded-full bg-linear-to-r from-[#E11D48] to-black"
-              />
-              <span className="font-mono text-xs uppercase tracking-wider text-black/50 dark:text-white/50">
-                AI Repository · Skills
-              </span>
-            </motion.div>
-
             <motion.h1
               {...enter(0.08)}
-              className="text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl"
+              className="max-w-[15ch] text-balance text-[2.6rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#0B0B0C] md:text-6xl"
             >
-              <span className="sr-only">AI Repository: </span>
-              Skills that enhance
-              <br />
-              my work with <span className="text-[#E11D48]">AI.</span>
+              Skills I give <span className="text-black/45">my AI.</span>
             </motion.h1>
 
             <motion.p
               {...enter(0.16)}
-              className="mt-4 max-w-xl text-base leading-relaxed text-black/60 dark:text-white/60"
+              className="mt-5 max-w-xl text-lg leading-relaxed text-black/65 dark:text-white/60"
             >
               Agent Skills are reusable instruction packages that teach Claude
               and other coding agents how to do one task well. Below: the ones
@@ -91,10 +77,10 @@ export default function AiRepositoryPage() {
                       : ""
                   }`}
                 >
-                  <dd className="text-3xl font-bold tabular-nums leading-none tracking-tight">
+                  <dd className="text-4xl font-semibold tabular-nums leading-none tracking-[-0.03em]">
                     {s.value}
                   </dd>
-                  <dt className="mt-1.5 font-mono text-[11px] text-black/40 dark:text-white/40">
+                  <dt className="mt-2 text-[15px] text-black/60 dark:text-white/40">
                     {s.label}
                   </dt>
                 </div>
@@ -111,7 +97,7 @@ export default function AiRepositoryPage() {
                   <a
                     key={s.id}
                     href={`#${s.id}`}
-                    className="rounded-md bg-black/5 px-2 py-1 font-mono text-[11px] text-black/80 transition-colors hover:text-[#E11D48] dark:bg-white/10 dark:text-white/80"
+                    className="rounded-full bg-[#F2F2F4] px-3.5 py-1.5 text-sm font-medium text-[#0B0B0C] transition-colors hover:bg-[#E8E8EB] dark:bg-white/10 dark:text-white/80"
                   >
                     {s.label}
                   </a>
@@ -119,10 +105,10 @@ export default function AiRepositoryPage() {
                   <span
                     key={s.id}
                     aria-disabled="true"
-                    className="px-2 py-1 font-mono text-[11px] text-black/30 dark:text-white/30"
+                    className="px-3 py-1.5 text-sm text-black/45 dark:text-white/30"
                   >
                     {s.label}
-                    <span className="ml-1.5 opacity-60">Soon</span>
+                    <span className="ml-1.5">(soon)</span>
                   </span>
                 )
               )}

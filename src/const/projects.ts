@@ -11,6 +11,9 @@ export type ProjectMedia = {
 export type Project = {
   id: string;
   title: string;
+  /** Short name and what it is, shown large on the home page. */
+  name?: string;
+  tagline?: string;
   description: string;
   longDescription?: string;
   category: ProjectCategory[];
@@ -35,9 +38,50 @@ export type Project = {
  * Keep this as the single source of truth for Projects2.tsx.
  */
 export const PROJECTS: Project[] = [
+  {
+    id: "topokkey",
+    title: "Topokkey — Korean Study Keyboard (iOS)",
+    name: "Topokkey",
+    tagline: "A keyboard that teaches you Korean.",
+    description:
+      "An iPhone Korean study keyboard with a built-in grammar, particle, and tone checker that explains mistakes before you press Send.",
+    longDescription:
+      "Shipped an iOS study keyboard that turns everyday messages into Korean practice. Users draft in Korean (or compare from Vietnamese/English), tap once for a grammar/particle/tone verdict, read concise explanations for each change, pick casual/polite/honorific registers, and selectively apply fixes into Messages, KakaoTalk, Instagram, or Mail. Powered by self-hosted Gemma 4 31B with 10 free checks per day.",
+    category: ["aiml", "swe", "all"],
+    tech: ["iOS Keyboard", "Gemma 4 31B", "Self-Hosted LLM", "Korean NLP"],
+    metrics: ["Live on App Store", "Self-hosted Gemma 4 31B", "10 free checks/day"],
+    featured: true,
+    emoji: "⌨️",
+    links: {
+      live: "https://topokkey.dmlx.app",
+      caseStudy: "https://apps.apple.com/vn/app/topokkey/id6845968167",
+    },
+    media: [
+      { type: "image", src: "/demo/topokkey.png", alt: "Topokkey iOS Korean study keyboard preview" },
+    ],
+  },
 {
+    id: "dichpdf",
+    title: "DichPDF — PDF Translation into Vietnamese",
+    name: "DichPDF",
+    tagline: "Your PDF in Vietnamese, same layout.",
+    description:
+      "Upload a PDF and read it in Vietnamese next to the original, with the layout kept in place.",
+    longDescription:
+      "A web tool that translates PDF documents into Vietnamese with AI while preserving the original layout. Drag and drop a PDF, pick a language, and read the original and the translation side by side in the browser. It also handles scans and warns about password-protected files.",
+    category: ["aiml", "swe", "all"],
+    tech: ["TanStack Start", "React", "Tailwind", "react-pdf"],
+    metrics: ["Keeps the original layout", "Side-by-side reading"],
+    featured: true,
+    emoji: "📄",
+    links: { live: "https://dichpdf-vietnamese-magic.vercel.app/" },
+    media: [{ type: "image", src: "/services/dichpdf.webp", alt: "DichPDF, a tool that translates PDF files into Vietnamese" }],
+  },
+  {
     id: "1",
     title: "Bé Đậu (daucv.com) - AI Career Assistant & Mock Interviewer",
+    name: "Bé Đậu",
+    tagline: "An AI coach for your next job.",
     description:
       "Built a localized AI career SaaS that evaluates CV-JD matches, rewrites bullet points for ATS readiness, and conducts real-time voice mock interviews.",
     longDescription:
@@ -57,6 +101,8 @@ export const PROJECTS: Project[] = [
   {
     id: "2",
     title: "Interactive Video Retrieval System (HCMC AI Competition)",
+    name: "Video search",
+    tagline: "Find any moment by describing it.",
     description:
       "Built a multimodal (text/image) video search system using CLIP/SigLIP embeddings + FAISS indexing, with an interactive ranked-results UI.",
     longDescription:
@@ -74,6 +120,8 @@ export const PROJECTS: Project[] = [
   {
     id: "3",
     title: "Domain RAG Support Chatbots (Web + Facebook)",
+    name: "Support chatbots",
+    tagline: "Answers from a company’s own documents.",
     description:
       "Shipped support chatbots for web + Facebook with session management, KB crawling, and a RAG pipeline (vector search + LLM).",
     category: ["aiml", "swe"],
