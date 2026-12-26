@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { Logo } from "@/components/Logo";
 import { NAME } from "@/const/my-info";
 
 interface HeaderProps {
@@ -29,13 +30,8 @@ export function Header({ theme, toggleTheme }: HeaderProps) {
       <div className="max-w-7xl mx-auto px-6 md:px-20">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 text-lg tracking-[-0.02em] font-semibold text-[#0B0B0C]">
-            {/* <img 
-              src="/icon.ico" 
-              alt="Logo" 
-              className="w-8 h-8 md:w-10 md:h-10 rounded-lg object-cover"
-            /> */}
-            {NAME}
+          <Link to="/" aria-label={`${NAME}, home`} className="logo -ml-1 p-1 text-[#0B0B0C]">
+            <Logo className="block h-9 w-auto" />
           </Link>
 
           {/* Desktop Navigation */}

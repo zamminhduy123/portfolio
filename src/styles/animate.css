@@ -49,3 +49,23 @@
     transform: rotate(360deg);
   }
 }
+/* Logo: on hover, the line runs again and the dot lands at its end */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .logo:hover .logo-line {
+    stroke-dasharray: 1 1;
+    animation: logo-line 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .logo:hover .logo-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: logo-dot 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes logo-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes logo-dot {
+  0%, 60% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
