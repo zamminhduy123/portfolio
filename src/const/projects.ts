@@ -57,7 +57,7 @@ export const PROJECTS: Project[] = [
       caseStudy: "https://apps.apple.com/vn/app/topokkey/id6845968167",
     },
     media: [
-      { type: "image", src: "/demo/topokkey.png", alt: "Topokkey iOS Korean study keyboard preview" },
+      { type: "image", src: "/demo/topokkey.webp", alt: "Topokkey’s product page with its working Korean keyboard" },
     ],
   },
 {
@@ -75,7 +75,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     emoji: "📄",
     links: { live: "https://dichpdf-vietnamese-magic.vercel.app/" },
-    media: [{ type: "image", src: "/services/dichpdf.webp", alt: "DichPDF, a tool that translates PDF files into Vietnamese" }],
+    media: [{ type: "image", src: "/demo/dichpdf.webp", alt: "DichPDF showing an English paper next to its Vietnamese translation, with the same layout" }],
   },
   {
     id: "1",
@@ -93,7 +93,7 @@ export const PROJECTS: Project[] = [
       emoji: "🌱",
       links: { caseStudy: "https://daucv.com", github: "https://github.com/zamminhduy123/daucv" },
       media:[
-        { type: "image", src: "/demo/landing.webp", alt: "Landing page" },
+        { type: "image", src: "/demo/daucv.webp", alt: "Bé Đậu’s product page" },
         { type: "image", src: "/demo/cv-match.webp", alt: "CV Analyzer" },
         { type: "image", src: "/demo/interview.webp", alt: "Live Voice Mock Interview Room UI" }
       ],

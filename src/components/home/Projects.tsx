@@ -48,7 +48,7 @@ function Tile({ project, wide, onOpen }: { project: Project; wide: boolean; onOp
             src={picture.src}
             alt={picture.alt || project.title}
             loading="lazy"
-            className={`w-full ${wide ? "aspect-[1200/630]" : "aspect-[16/10]"} object-cover object-top rounded-t-2xl shadow-[0_18px_50px_-12px_rgba(20,28,50,0.22)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 ${
+            className={`w-full aspect-[16/10] object-cover object-top rounded-t-2xl shadow-[0_18px_50px_-12px_rgba(20,28,50,0.22)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 ${
               wide ? "lg:rounded-l-2xl lg:rounded-r-none" : ""
             }`}
           />
