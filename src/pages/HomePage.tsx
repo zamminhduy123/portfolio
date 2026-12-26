@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Hero } from "@/components/HeroJourney";
 import { About } from "@/components/home/About";
+import { Taste } from "@/components/home/Taste";
 import { Projects } from "@/components/home/Projects";
 import { Experiences } from "@/components/home/Experience";
 import { Publications } from "@/components/home/Publications";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <div ref={story} className="relative">
         <PagePath within={story} />
         <About />
+        <Taste />
         <Projects />
         <Experiences />
         <Publications />
