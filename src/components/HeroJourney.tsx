@@ -119,7 +119,7 @@ export function Hero() {
             </span>
           </motion.div>
           <motion.h1 {...rise(0.08)} className="text-[2.35rem] leading-[1.06] sm:text-5xl lg:text-6xl lg:leading-[1.04] font-semibold tracking-[-0.03em] text-[#0B0B0C] text-balance">
-            I’m Duy. <span className="block text-black/45">A token maxer with taste.</span>
+            Hi, I’m Duy. <span className="block text-black/45">A token maxer with taste.</span>
           </motion.h1>
           <motion.p {...rise(0.16)} className="mt-4 text-base lg:text-lg leading-relaxed text-black/65 max-w-xl text-balance">
             Software engineer and AI researcher. I’ve worked on a chat app with 8M+ users, published research on car security, and now I build my own AI products.
