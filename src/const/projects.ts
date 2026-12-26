@@ -46,7 +46,7 @@ export const PROJECTS: Project[] = [
     description:
       "An iPhone Korean study keyboard with a built-in grammar, particle, and tone checker that explains mistakes before you press Send.",
     longDescription:
-      "Shipped an iOS study keyboard that turns everyday messages into Korean practice. Users draft in Korean (or compare from Vietnamese/English), tap once for a grammar/particle/tone verdict, read concise explanations for each change, pick casual/polite/honorific registers, and selectively apply fixes into Messages, KakaoTalk, Instagram, or Mail. Powered by self-hosted Gemma 4 31B with 10 free checks per day.",
+      "Shipped an iOS study keyboard that turns everyday messages into Korean practice. Users draft in Korean (or compare from Vietnamese/English), tap once for a grammar/particle/tone verdict, read concise explanations for each change, pick casual/polite/honorific registers, and selectively apply fixes into Messages, KakaoTalk, Instagram, or Mail. Powered by self-hosted Gemma 4 31B with 10 free checks per day. Made with dmlx, the AI studio I run with another AI engineer.",
     category: ["aiml", "swe", "all"],
     tech: ["iOS Keyboard", "Gemma 4 31B", "Self-Hosted LLM", "Korean NLP"],
     metrics: ["Live on App Store", "Self-hosted Gemma 4 31B", "10 free checks/day"],
@@ -68,13 +68,13 @@ export const PROJECTS: Project[] = [
     description:
       "Upload a PDF and read it in Vietnamese next to the original, with the layout kept in place.",
     longDescription:
-      "A web tool that translates PDF documents into Vietnamese with AI while preserving the original layout. Drag and drop a PDF, pick a language, and read the original and the translation side by side in the browser. It also handles scans and warns about password-protected files.",
+      "A web tool that translates PDF documents into Vietnamese with AI while preserving the original layout. Drag and drop a PDF, pick a language, and read the original and the translation side by side in the browser. It also handles scans and warns about password-protected files. Made with dmlx, the AI studio I run with another AI engineer.",
     category: ["aiml", "swe", "all"],
     tech: ["TanStack Start", "React", "Tailwind", "react-pdf"],
     metrics: ["Keeps the original layout", "Side-by-side reading"],
     featured: true,
     emoji: "📄",
-    links: { live: "https://dichpdf-vietnamese-magic.vercel.app/" },
+    links: { live: "https://dichpdf.dmlx.app/" },
     media: [{ type: "image", src: "/demo/dichpdf.webp", alt: "DichPDF showing an English paper next to its Vietnamese translation, with the same layout" }],
   },
   {

@@ -16,10 +16,13 @@ import {
 function ServiceCard({
   service,
   index,
+  wide,
   onSelect,
 }: {
   service: LandingPageService;
   index: number;
+  /** Fills the row when it would otherwise sit alone. */
+  wide: boolean;
   onSelect: (service: LandingPageService) => void;
 }) {
   return (
@@ -28,15 +31,15 @@ function ServiceCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.5, delay: (index % 2) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-[2rem] bg-[#F4F5F7]"
+      className={`group relative flex flex-col overflow-hidden rounded-[2rem] bg-[#F4F5F7] ${wide ? "md:col-span-2 md:grid md:grid-cols-2 md:gap-6" : ""}`}
     >
-      <div className="p-7 pb-6 md:p-9 md:pb-7">
+      <div className={`p-7 pb-6 md:p-9 md:pb-7 ${wide ? "md:self-center" : ""}`}>
         <h3 className="text-2xl font-semibold leading-[1.15] tracking-[-0.025em] text-[#0B0B0C]">
           {service.title} <span className="block text-black/50">{service.category}</span>
         </h3>
         <p className="mt-3 text-base leading-relaxed text-black/65 text-pretty">{service.summary}</p>
       </div>
-      <div className="mt-auto px-7 md:px-9">
+      <div className={`mt-auto px-7 md:px-9 ${wide ? "md:pl-0 md:pt-9" : ""}`}>
         <img
           src={service.image}
           alt={service.alt}
@@ -241,7 +244,7 @@ export default function LandingPageServicesPage() {
         </h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {LANDING_PAGE_SERVICES.map((service, index) => (
-            <ServiceCard key={service.id} service={service} index={index} onSelect={setSelectedService} />
+            <ServiceCard key={service.id} service={service} index={index} wide={LANDING_PAGE_SERVICES.length % 2 === 1 && index === LANDING_PAGE_SERVICES.length - 1} onSelect={setSelectedService} />
           ))}
         </div>
       </section>

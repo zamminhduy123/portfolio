@@ -14,6 +14,30 @@ export type LandingPageService = {
 
 export const LANDING_PAGE_SERVICES: LandingPageService[] = [
   {
+    id: "topokkey",
+    title: "Topokkey",
+    category: "iPhone app",
+    summary:
+      "A landing page for a Korean study keyboard, with a working keyboard you can type on before you download the app.",
+    details:
+      "Built for Topokkey, an iPhone keyboard that checks your Korean and explains each mistake before you press Send. The page lets the product explain itself: a live Hangul keyboard in the first screen, a globe showing which languages come next, and a phone that plays each feature as you scroll. Privacy, pricing, and an FAQ answer what people ask before they install a keyboard. Made with dmlx, the AI studio I run with another AI engineer.",
+    outcomes: [
+      "Visitors try the keyboard before they download anything",
+      "Each feature is shown on the phone while you read about it",
+      "Privacy and pricing questions are answered on the page",
+    ],
+    features: [
+      "Working keyboard demo",
+      "Scroll-driven feature tour",
+      "Interactive globe",
+      "English and Vietnamese",
+    ],
+    image: "/services/topokkey.webp",
+    fullImage: "/services/full-topokkey.webp",
+    alt: "Topokkey landing page with a working Korean keyboard on a phone",
+    link: "https://topokkey.dmlx.app/",
+  },
+  {
     id: "phaya-thai-spa",
     title: "Phaya Thai Spa",
     category: "Wellness service",
@@ -41,26 +65,26 @@ export const LANDING_PAGE_SERVICES: LandingPageService[] = [
   {
     id: "dich-pdf",
     title: "DichPDF",
-    category: "Document processing",
+    category: "Document translation",
     summary:
-      "Vietnamese web tool for translating PDF documents into Vietnamese with AI while preserving the original layout",
+      "A web tool that translates PDF files into Vietnamese and keeps the original layout.",
     details:
-      "Built with TanStack Start, React, Tailwind, and react-pdf. Features a cream/navy playful design with pill CTAs leading straight into an upload tool: users drag & drop a PDF, pick a target language, and get an AI translation rendered side-by-side (original vs translated) in an in-browser PDF viewer, including OCR-friendly handling of scans and password-protected file errors. Marketing sections include a hero with illustrated icon tiles, 'Vì sao chọn DichPDF' feature block (accuracy, layout preservation, security), dark before/after showcase band, how-it-works steps, credit-based pricing tiers (free trial / personal / enterprise), social proof, blog teaser, newsletter, and footer — all copy fully in Vietnamese.",
+      "Built with TanStack Start, React, Tailwind, and react-pdf. The page is dark and quiet so the documents stand out. The first screen has a sample contract with a divider you drag to compare the original and the translation. Further down, real pages with charts, formulas, and tables sit next to their Vietnamese versions. Then come the four steps, credit-based pricing, and an FAQ, all in Vietnamese. Made with dmlx, the AI studio I run with another AI engineer.",
     outcomes: [
-      "Lets Vietnamese readers upload any-language PDFs and read them translated in seconds without losing formatting",
-      "Converts visitors into users via a free-trial CTA that opens the drag-and-drop translator directly",
-      "Builds trust with before/after previews, layout-preservation claims, and transparent credit-based pricing",
+      "Shows the result on real documents instead of describing it",
+      "Lets people start with free translations every day, no card needed",
+      "Explains pricing and privacy before anyone has to ask",
     ],
     features: [
-      "Drag-and-drop PDF upload & translate flow",
-      "Side-by-side before/after PDF viewer (react-pdf)",
-      "Credit-based pricing tiers with featured plan",
-      "Before/after showcase, FAQ, and newsletter sections",
+      "Upload and translate tool",
+      "Drag to compare",
+      "Credit-based pricing",
+      "FAQ",
     ],
-    image: "./services/dichpdf.webp",
-    fullImage: "./services/full-dichpdf.webp",
-    alt: "DichPDF landing page with PDF translation tool",
-    link: "https://dichpdf-vietnamese-magic.vercel.app/",
+    image: "/services/dichpdf.webp",
+    fullImage: "/services/full-dichpdf.webp",
+    alt: "DichPDF landing page with an English contract being turned into Vietnamese",
+    link: "https://dichpdf.dmlx.app/",
   },
 {
   id: "gymhop",
@@ -119,7 +143,7 @@ export const LANDING_PAGE_SERVICES: LandingPageService[] = [
     summary:
       "A bilingual education landing page for TestAS preparation and Germany study-abroad guidance.",
     details:
-      "Built to explain a specialized education offer with credibility. The page positions TestAS preparation, highlights student outcomes, introduces the teaching roadmap, presents instructor authority, and routes visitors toward consultation or a trial lesson.",
+      "Built to explain a specialized education offer with credibility. The page positions TestAS preparation, highlights student outcomes, introduces the teacher with a video, lays out the teaching roadmap and pricing, and routes visitors toward consultation or a trial lesson.",
     outcomes: [
       "Explains a niche education service in practical terms",
       "Builds authority with roadmap, results, and instructor profile",
@@ -127,6 +151,7 @@ export const LANDING_PAGE_SERVICES: LandingPageService[] = [
     ],
     features: [
       "Bilingual content",
+      "Intro video",
       "Learning roadmap",
       "Lead forms",
       "Trust sections",
@@ -205,7 +230,7 @@ export const LANDING_PAGE_SERVICES: LandingPageService[] = [
       "About section",
       "Contact section",
     ],
-    image: "/me.webp",
-    alt: "Portfolio website example",
+    image: "/services/portfolio.webp",
+    alt: "This portfolio website, with the journey drawn along a line",
   },
 ];

@@ -67,10 +67,11 @@ export function Hero() {
     {
       when: "Now",
       title: "Now I build my own AI products.",
-      text: "Topokkey is an iPhone keyboard for people learning Korean. It finds your mistake and explains it before you press Send.",
+      text: "I run dmlx, a small AI studio, with another AI engineer. Our keyboard Topokkey finds your Korean mistakes and explains them before you press Send.",
       actions: (
         <>
           <Outside href="https://apps.apple.com/vn/app/topokkey/id6845968167">See it on the App Store</Outside>
+          <Outside href="https://www.dmlx.app/">Meet dmlx</Outside>
         </>
       ),
     },
@@ -80,7 +81,7 @@ export function Hero() {
       text: "DichPDF turns a PDF into Vietnamese and keeps every page looking the same.",
       actions: (
         <>
-          <Outside href="https://dichpdf-vietnamese-magic.vercel.app/">Try DichPDF</Outside>
+          <Outside href="https://dichpdf.dmlx.app/">Try DichPDF</Outside>
           <a href="#projects" className={PRIMARY}>
             See all my projects
             <ArrowRight className="w-4 h-4" />
