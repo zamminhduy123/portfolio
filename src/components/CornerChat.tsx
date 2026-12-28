@@ -12,11 +12,15 @@ export function CornerChat() {
   const [archScale, setArchScale] = useState(1);
   const [inJourney, setInJourney] = useState(false);
 
-  // On phones the button stays out of the way while the story plays
+  // On phones the button stays out of the way while a scroll story plays
   useEffect(() => {
     const check = () => {
-      const journey = document.getElementById("journey");
-      setInJourney(!!journey && journey.getBoundingClientRect().bottom > window.innerHeight * 0.9);
+      setInJourney(
+        ["journey", "how-i-work"].some((id) => {
+          const box = document.getElementById(id)?.getBoundingClientRect();
+          return !!box && box.top < window.innerHeight * 0.5 && box.bottom > window.innerHeight * 0.9;
+        }),
+      );
     };
     check();
     window.addEventListener("scroll", check, { passive: true });

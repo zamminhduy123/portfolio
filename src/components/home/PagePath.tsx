@@ -6,6 +6,9 @@ import { pathX } from "@/components/hero/JourneyWorld";
  * The line that begins in the hero carries on down the page. It passes every section
  * title (elements marked data-stop) and ends at the contact section (data-end).
  * It turns blue as far as the visitor has read.
+ *
+ * A pinned section (data-rail) keeps its own stops (data-rail-stop), which stand still
+ * on the screen. While it plays, the line walks from its first stop to its last one.
  */
 export function PagePath({ within }: { within: RefObject<HTMLElement | null> }) {
   const svg = useRef<SVGSVGElement>(null);
@@ -21,7 +24,6 @@ export function PagePath({ within }: { within: RefObject<HTMLElement | null> }) 
     let length = 0;
     let stops: Array<{ y: number; el: SVGCircleElement }> = [];
     let frame = 0;
-    let shown = 0;
 
     const measure = () => {
       const box = root.getBoundingClientRect();
@@ -65,15 +67,39 @@ export function PagePath({ within }: { within: RefObject<HTMLElement | null> }) 
       }
       return lo;
     };
+    /** How far down the screen the visitor has read. Follows the scroll exactly, so it never trails or jumps. */
+    const readTo = () => {
+      const view = window.innerHeight;
+      let y = view * 0.62;
+      const rail = root.querySelector<HTMLElement>("[data-rail]");
+      const section = rail?.parentElement;
+      if (rail && section) {
+        const marks = [...rail.querySelectorAll<HTMLElement>("[data-rail-stop]")];
+        const at = marks.map((m) => {
+          const b = m.getBoundingClientRect();
+          return b.top + b.height / 2;
+        });
+        const box = section.getBoundingClientRect();
+        const progress = (view - rail.offsetHeight - box.top) / Math.max(1, box.height - rail.offsetHeight);
+        const step = Math.min(1, Math.max(0, progress)) * (marks.length - 1);
+        const i = Math.min(marks.length - 2, Math.floor(step));
+        if (marks.length > 1 && at[0] > 0) {
+          if (progress <= 0) y = Math.min(y, at[0]);
+          else if (progress < 1) y = at[i] + (at[i + 1] - at[i]) * (step - i);
+        }
+        if (marks.length > 1 && progress >= 1) y = Math.max(y, at[at.length - 1]);
+        marks.forEach((m, n) => (m.dataset.passed = String(y >= at[n] - 1)));
+      }
+      // The last screen can't scroll further, so the line speeds up to reach its end
+      const left = document.documentElement.scrollHeight - view - window.scrollY;
+      const hurry = 1 - Math.min(1, Math.max(0, left / (view * 0.6)));
+      const end = goal.current!.getBoundingClientRect().top + 2;
+      return end > y ? y + (end - y) * hurry * hurry : y;
+    };
     const tick = () => {
       frame = 0;
-      const top = root.getBoundingClientRect().top;
-      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      const y = atEnd ? Infinity : window.innerHeight * 0.62 - top;
-      const target = y <= 0 ? 0 : lengthAt(y);
-      shown += (target - shown) * 0.22;
-      if (Math.abs(target - shown) < 0.6) shown = target;
-      else frame = requestAnimationFrame(tick);
+      const y = readTo() - root.getBoundingClientRect().top;
+      const shown = y <= 0 ? 0 : lengthAt(y);
       ink.current!.style.strokeDashoffset = `${length - shown}`;
       const p = ink.current!.getPointAtLength(shown);
       head.current!.setAttribute("transform", `translate(${p.x} ${p.y})`);
